@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* Paleta monocroma tipo Apple/Tesla: blanco, negro y grises; color solo para subir/bajar y avisos. */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --fg: #1d1d1f;
+  --muted: #86868b;
+  --line: #e5e5ea;
+  --up: #1a8f3c;
+  --down: #d70015;
+  --warn: #b25000;
+  --warn-bg: #fff4e5;
+  --accent: #1d1d1f;
+  --accent-fg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --fg: #f5f5f7;
+    --muted: #8e8e93;
+    --line: #2c2c2e;
+    --up: #30d158;
+    --down: #ff453a;
+    --warn: #ffb340;
+    --warn-bg: #2b1f0d;
+    --accent: #f5f5f7;
+    --accent-fg: #000000;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum";
+}
+
+/* Controles de formulario sobrios */
+.field {
+  @apply w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-[15px] outline-none transition focus:border-fg;
+}
+.label {
+  @apply mb-1.5 block text-[13px] text-muted;
+}
+.btn {
+  @apply inline-flex items-center justify-center rounded-full bg-accent px-5 py-2.5 text-[14px] font-medium text-accent-fg transition active:scale-[0.98] disabled:opacity-50;
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center rounded-full border border-line px-4 py-2 text-[14px] transition hover:bg-surface;
+}
+.card {
+  @apply rounded-3xl bg-surface p-5 sm:p-6;
+}
+.eyebrow {
+  @apply text-[12px] font-medium uppercase tracking-[0.08em] text-muted;
+}
